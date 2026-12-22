@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxydo30yl5nw0"]
 
 [ext_resource type="PackedScene" uid="uid://dvc6u4583o2w6" path="res://scenes/player/Player.tscn" id="1_i2pqh"]
+[ext_resource type="PackedScene" uid="uid://p8qk1tdfm6cv" path="res://scenes/hazards/Hazard.tscn" id="2_gsbbr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gsbbr"]
 size = Vector2(400, 16)
@@ -8,7 +9,7 @@ size = Vector2(400, 16)
 [node name="Level01" type="Node2D" unique_id=906468093]
 
 [node name="Player" parent="." unique_id=646761872 instance=ExtResource("1_i2pqh")]
-position = Vector2(320, 200)
+position = Vector2(140, 270)
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=349766984]
 position = Vector2(320, 300)
@@ -22,3 +23,12 @@ offset_top = -8.0
 offset_right = 200.0
 offset_bottom = 8.0
 color = Color(0.6901961, 0.14901961, 1, 1)
+
+[node name="Spike01" parent="." unique_id=776498373 instance=ExtResource("2_gsbbr")]
+position = Vector2(230, 284)
+
+[node name="Spike02" parent="." unique_id=1191445019 instance=ExtResource("2_gsbbr")]
+position = Vector2(330, 284)
+
+[node name="Spike03" parent="." unique_id=1711144477 instance=ExtResource("2_gsbbr")]
+position = Vector2(430, 284)

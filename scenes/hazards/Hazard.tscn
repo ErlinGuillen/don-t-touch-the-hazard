@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://p8qk1tdfm6cv"]
+
+[ext_resource type="Texture2D" uid="uid://cd50r7r0fn3um" path="res://assets/hazards/neon_spike.png" id="1_ajsrp"]
+[ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazard.gd" id="1_orbli"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y3cu0"]
+size = Vector2(8, 10)
+
+[node name="Hazard" type="Area2D" unique_id=776498373]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_orbli")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=854839581]
+texture = ExtResource("1_ajsrp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1675474105]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_y3cu0")
