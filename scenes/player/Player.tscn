@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dvc6u4583o2w6"]
+
+[ext_resource type="Script" uid="uid://cp72qykyumoob" path="res://scripts/player.gd" id="1_gfjak"]
+[ext_resource type="Texture2D" uid="uid://dalxyobk6l5kf" path="res://assets/player/player_orb.png" id="1_wr5hl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gfjak"]
+radius = 7.0
+
+[node name="Player" type="CharacterBody2D" unique_id=646761872]
+collision_layer = 2
+script = ExtResource("1_gfjak")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2045226141]
+texture = ExtResource("1_wr5hl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=237823307]
+shape = SubResource("CircleShape2D_gfjak")
