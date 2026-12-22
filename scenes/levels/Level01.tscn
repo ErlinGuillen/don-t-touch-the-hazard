@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://dvc6u4583o2w6" path="res://scenes/player/Player.tscn" id="1_i2pqh"]
 [ext_resource type="PackedScene" uid="uid://p8qk1tdfm6cv" path="res://scenes/hazards/Hazard.tscn" id="2_gsbbr"]
+[ext_resource type="PackedScene" uid="uid://c2b5fakeov7t0" path="res://scenes/Finish.tscn" id="3_rd8yo"]
+[ext_resource type="PackedScene" uid="uid://bcpt6ldrdvf78" path="res://scenes/ui/victory_screen.tscn" id="4_h7kxv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gsbbr"]
 size = Vector2(400, 16)
@@ -32,3 +34,11 @@ position = Vector2(330, 284)
 
 [node name="Spike03" parent="." unique_id=1711144477 instance=ExtResource("2_gsbbr")]
 position = Vector2(430, 284)
+
+[node name="Finish" parent="." unique_id=500469249 node_paths=PackedStringArray("victory_screen") instance=ExtResource("3_rd8yo")]
+position = Vector2(490, 280)
+priority = -1
+victory_screen = NodePath("../VictoryScreen")
+
+[node name="VictoryScreen" parent="." unique_id=998567627 instance=ExtResource("4_h7kxv")]
+visible = false
