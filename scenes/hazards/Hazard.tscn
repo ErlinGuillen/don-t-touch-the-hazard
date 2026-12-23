@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cd50r7r0fn3um" path="res://assets/hazards/neon_spike.png" id="1_ajsrp"]
 [ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazard.gd" id="1_orbli"]
+[ext_resource type="Script" uid="uid://cd5rir0biorkv" path="res://scripts/spike_glow.gd" id="3_3savh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y3cu0"]
 size = Vector2(8, 10)
@@ -17,3 +18,6 @@ texture = ExtResource("1_ajsrp")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1675474105]
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_y3cu0")
+
+[node name="Glow" type="Node2D" parent="." unique_id=1545444255]
+script = ExtResource("3_3savh")

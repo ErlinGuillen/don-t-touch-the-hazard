@@ -24,7 +24,23 @@ offset_left = -200.0
 offset_top = -8.0
 offset_right = 200.0
 offset_bottom = 8.0
-color = Color(0.6901961, 0.14901961, 1, 1)
+color = Color(0.16470589, 0.0627451, 0.33333334, 1)
+
+[node name="TopEdge" type="ColorRect" parent="Ground" unique_id=1557639526]
+offset_left = -200.0
+offset_top = -8.0
+offset_right = 200.0
+offset_bottom = -6.0
+offset_transform_enabled = true
+color = Color(0.8352941, 0.5019608, 1, 1)
+
+[node name="SoftGlow" type="ColorRect" parent="Ground" unique_id=1004316767]
+offset_left = -200.0
+offset_top = -6.0
+offset_right = 200.0
+offset_bottom = -4.0
+offset_transform_enabled = true
+color = Color(0.8352941, 0.5019608, 1, 0.3019608)
 
 [node name="Spike01" parent="." unique_id=776498373 instance=ExtResource("2_gsbbr")]
 position = Vector2(230, 284)

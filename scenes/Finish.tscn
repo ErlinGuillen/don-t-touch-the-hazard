@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cg7r4cn4bc48i" path="res://assets/effects/portal.png" id="1_ek4q0"]
 [ext_resource type="Script" uid="uid://cx6a4hp8d6urb" path="res://scripts/finish.gd" id="1_ydbak"]
+[ext_resource type="Script" uid="uid://capifutv0jh66" path="res://scripts/portal_swirl.gd" id="3_3780h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w8ujq"]
 size = Vector2(8, 16)
@@ -16,3 +17,6 @@ texture = ExtResource("1_ek4q0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1537853151]
 shape = SubResource("RectangleShape2D_w8ujq")
+
+[node name="Swirl" type="Node2D" parent="." unique_id=1771746334]
+script = ExtResource("3_3780h")

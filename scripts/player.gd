@@ -8,7 +8,7 @@ extends CharacterBody2D # Makes this script control a 2D character with built-in
 
 @onready var sprite: Sprite2D = $Sprite2D # Gets the Sprite2D child node when this character is ready.
 
-\
+
 func _physics_process(delta: float) -> void: # Runs every physics frame; delta is the time between frames.
 
 	if not is_on_floor(): # Checks if the character is NOT touching the floor.
