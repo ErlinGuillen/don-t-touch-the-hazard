@@ -4,9 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://p8qk1tdfm6cv" path="res://scenes/hazards/Hazard.tscn" id="2_gsbbr"]
 [ext_resource type="PackedScene" uid="uid://c2b5fakeov7t0" path="res://scenes/Finish.tscn" id="3_rd8yo"]
 [ext_resource type="PackedScene" uid="uid://bcpt6ldrdvf78" path="res://scenes/ui/victory_screen.tscn" id="4_h7kxv"]
+[ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazard.gd" id="5_h7kxv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gsbbr"]
-size = Vector2(400, 16)
+size = Vector2(400, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a5anj"]
+size = Vector2(2000, 40)
 
 [node name="Level01" type="Node2D" unique_id=906468093]
 
@@ -17,13 +21,14 @@ position = Vector2(140, 270)
 position = Vector2(320, 300)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1752333396]
+position = Vector2(0, 26)
 shape = SubResource("RectangleShape2D_gsbbr")
 
 [node name="ColorRect" type="ColorRect" parent="Ground" unique_id=619666448]
 offset_left = -200.0
 offset_top = -8.0
 offset_right = 200.0
-offset_bottom = 8.0
+offset_bottom = 60.0
 color = Color(0.16470589, 0.0627451, 0.33333334, 1)
 
 [node name="TopEdge" type="ColorRect" parent="Ground" unique_id=1557639526]
@@ -58,3 +63,12 @@ victory_screen = NodePath("../VictoryScreen")
 
 [node name="VictoryScreen" parent="." unique_id=998567627 instance=ExtResource("4_h7kxv")]
 visible = false
+
+[node name="FallZone" type="Area2D" parent="." unique_id=1402377050]
+position = Vector2(320, 440)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("5_h7kxv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=871671600]
+shape = SubResource("RectangleShape2D_a5anj")

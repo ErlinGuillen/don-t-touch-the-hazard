@@ -35,3 +35,7 @@ layout_mode = 2
 text = "Replay
 
 "
+
+[node name="MainMenuButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1685516530]
+layout_mode = 2
+text = "Main Menu"

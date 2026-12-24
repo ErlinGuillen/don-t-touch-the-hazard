@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Don't Touch The Hazard"
-run/main_scene="uid://bxydo30yl5nw0"
+run/main_scene="uid://d12m68ci86gdc"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 run/max_fps=60
 config/icon="res://icon.svg"
