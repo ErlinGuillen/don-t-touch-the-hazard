@@ -3,6 +3,8 @@ extends CanvasLayer
 
 @export_group("Navigation")
 @export_file("*.tscn") var main_menu_scene: String = "res://scenes/MainMenu.tscn"
+# Leave empty on the last level to hide the Next Level button
+@export_file("*.tscn") var next_level_scene: String = "res://scenes/Level02.tscn"
 
 @export_group("Colors")
 @export var overlay_color: Color = Color("0b0b1ae6")
@@ -19,6 +21,7 @@ extends CanvasLayer
 @onready var overlay: ColorRect = $Overlay
 @onready var box: VBoxContainer = $Overlay/CenterContainer/VBoxContainer
 @onready var title: Label = $Overlay/CenterContainer/VBoxContainer/Title
+@onready var next_level_button: Button = $Overlay/CenterContainer/VBoxContainer/NextLevelButton
 @onready var replay_button: Button = $Overlay/CenterContainer/VBoxContainer/ReplayButton
 @onready var main_menu_button: Button = $Overlay/CenterContainer/VBoxContainer/MainMenuButton
 @onready var victory_sound: AudioStreamPlayer = $VictorySound
@@ -28,18 +31,26 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	victory_sound.stream = victory_stream
 	victory_sound.volume_db = victory_volume_db
+	next_level_button.pressed.connect(_on_next_level_pressed)
 	replay_button.pressed.connect(_on_replay_pressed)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
+	next_level_button.visible = not next_level_scene.is_empty()
 	_apply_style()
 	hide()
 
 
 func show_screen() -> void:
 	if visible:
-		return  # Already showing, so don't play the sound twice
+		return
 	show()
 	victory_sound.play()
 	get_tree().paused = true
+
+
+func _on_next_level_pressed() -> void:
+	Sfx.play_click()
+	get_tree().paused = false  # Otherwise Level 2 would start frozen
+	get_tree().change_scene_to_file(next_level_scene)
 
 
 func _on_replay_pressed() -> void:
@@ -52,7 +63,7 @@ func _on_main_menu_pressed() -> void:
 	Sfx.play_click()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(main_menu_scene)
-	
+
 
 func _apply_style() -> void:
 	overlay.color = overlay_color
@@ -62,11 +73,11 @@ func _apply_style() -> void:
 	title.add_theme_color_override("font_outline_color", border_color)
 	title.add_theme_constant_override("outline_size", 8)
 
+	_style_button(next_level_button)
 	_style_button(replay_button)
 	_style_button(main_menu_button)
 
 
-# Both buttons share this look
 func _style_button(button: Button) -> void:
 	button.custom_minimum_size = Vector2(160, 40)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

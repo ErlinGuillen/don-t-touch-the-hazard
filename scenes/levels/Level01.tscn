@@ -63,6 +63,7 @@ victory_screen = NodePath("../VictoryScreen")
 
 [node name="VictoryScreen" parent="." unique_id=998567627 instance=ExtResource("4_h7kxv")]
 visible = false
+next_level_scene = "uid://b0fc8ecas8b7b"
 
 [node name="FallZone" type="Area2D" parent="." unique_id=1402377050]
 position = Vector2(320, 440)
