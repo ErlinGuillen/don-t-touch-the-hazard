@@ -26,6 +26,7 @@ func _ready() -> void:
 
 
 func _on_play_pressed() -> void:
+	Sfx.play_click()
 	get_tree().change_scene_to_file(first_level)
 
 

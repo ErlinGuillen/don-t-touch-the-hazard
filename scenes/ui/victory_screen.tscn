@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://bcpt6ldrdvf78"]
 
 [ext_resource type="Script" uid="uid://c4bm4c773tpyk" path="res://scripts/victory_screen.gd" id="1_dtet5"]
+[ext_resource type="AudioStream" uid="uid://der0asrvyy33g" path="res://assets/audio/victory.wav" id="2_lcvyk"]
 
 [node name="VictoryScreen" type="CanvasLayer" unique_id=998567627]
 script = ExtResource("1_dtet5")
+victory_stream = ExtResource("2_lcvyk")
 
 [node name="Overlay" type="ColorRect" parent="." unique_id=1282798979]
 anchors_preset = 15
@@ -39,3 +41,5 @@ text = "Replay
 [node name="MainMenuButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1685516530]
 layout_mode = 2
 text = "Main Menu"
+
+[node name="VictorySound" type="AudioStreamPlayer" parent="." unique_id=168962587]

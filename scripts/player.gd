@@ -1,26 +1,50 @@
-extends CharacterBody2D # Makes this script control a 2D character with built-in movement and collision.
+extends CharacterBody2D
 
-@export_group("Movement") # Creates a Movement section in the Inspector.
-@export_range(50.0, 400.0, 10.0) var speed: float = 150.0 # Controls horizontal movement speed (50–400).
+@export_group("Movement")
+@export_range(50.0, 400.0, 10.0) var speed: float = 150.0
 
-@export_group("Jumping") # Creates a Jumping section in the Inspector.
-@export_range(100.0, 600.0, 10.0) var jump_strength: float = 300.0 # Controls how strong the jump is (100–600).
+@export_group("Jumping")
+@export_range(100.0, 600.0, 10.0) var jump_strength: float = 300.0
 
-@onready var sprite: Sprite2D = $Sprite2D # Gets the Sprite2D child node when this character is ready.
+@export_group("Sounds")
+@export var jump_stream: AudioStream
+@export var land_stream: AudioStream
+@export_range(-40.0, 6.0, 1.0) var jump_volume_db: float = -8.0
+@export_range(-40.0, 6.0, 1.0) var land_volume_db: float = -12.0
+# Ignores tiny drops, such as the one when the level starts
+@export_range(0.0, 400.0, 10.0) var min_landing_speed: float = 200.0
+
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var jump_sound: AudioStreamPlayer = $JumpSound
+@onready var land_sound: AudioStreamPlayer = $LandSound
 
 
-func _physics_process(delta: float) -> void: # Runs every physics frame; delta is the time between frames.
+func _ready() -> void:
+	jump_sound.stream = jump_stream
+	jump_sound.volume_db = jump_volume_db
+	land_sound.stream = land_stream
+	land_sound.volume_db = land_volume_db
 
-	if not is_on_floor(): # Checks if the character is NOT touching the floor.
-		velocity += get_gravity() * delta # Applies gravity so the character falls naturally.
 
-	if Input.is_action_just_pressed("jump") and is_on_floor(): # Checks if jump was just pressed while on the floor.
-		velocity.y = -jump_strength # Makes the character jump upward (negative Y means up).
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
 
-	var direction: float = Input.get_axis("move_left", "move_right") # Gets horizontal input: -1 (left), 0 (none), or 1 (right).
-	velocity.x = direction * speed # Sets horizontal velocity based on input and movement speed.
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = -jump_strength
+		jump_sound.play()
 
-	if direction != 0.0: # Checks if the character is moving horizontally.
-		sprite.flip_h = direction < 0.0 # Flips the sprite when moving left; faces normally when moving right.
+	var direction: float = Input.get_axis("move_left", "move_right")
+	velocity.x = direction * speed
 
-	move_and_slide() # Moves the character and automatically handles collisions.
+	if direction != 0.0:
+		sprite.flip_h = direction < 0.0
+
+	# Remember these before moving, so we can tell if we just landed
+	var was_in_air: bool = not is_on_floor()
+	var fall_speed: float = velocity.y
+
+	move_and_slide()
+
+	if was_in_air and is_on_floor() and fall_speed >= min_landing_speed:
+		land_sound.play()
