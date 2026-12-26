@@ -10,5 +10,7 @@ hazard_stream = ExtResource("2_3sxk2")
 click_stream = ExtResource("3_oatlq")
 
 [node name="HazardSound" type="AudioStreamPlayer" parent="." unique_id=1421366956]
+bus = &"SFX"
 
 [node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=56184999]
+bus = &"SFX"

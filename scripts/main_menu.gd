@@ -2,6 +2,7 @@ extends Control
 
 @export_group("Navigation")
 @export_file("*.tscn") var first_level: String = "res://scenes/levels/Level01.tscn"
+@export_file("*.tscn") var settings_scene: String = "res://scenes/SettingsMenu.tscn"
 
 @export_group("Colors")
 @export var accent_color: Color = Color("00e5ff")
@@ -18,6 +19,7 @@ func _ready() -> void:
 	_style_button(quit_button)
 
 	play_button.pressed.connect(_on_play_pressed)
+	settings_button.pressed.connect(_on_settings_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 
 	# A browser game can't close its own tab, so hide Quit on the Web
@@ -28,6 +30,11 @@ func _ready() -> void:
 func _on_play_pressed() -> void:
 	Sfx.play_click()
 	get_tree().change_scene_to_file(first_level)
+
+
+func _on_settings_pressed() -> void:
+	Sfx.play_click()
+	get_tree().change_scene_to_file(settings_scene)
 
 
 func _on_quit_pressed() -> void:

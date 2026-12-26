@@ -5,6 +5,7 @@
 
 [node name="VictoryScreen" type="CanvasLayer" unique_id=998567627]
 script = ExtResource("1_dtet5")
+spacing = 12
 victory_stream = ExtResource("2_lcvyk")
 
 [node name="Overlay" type="ColorRect" parent="." unique_id=1282798979]
@@ -47,3 +48,4 @@ layout_mode = 2
 text = "Main Menu"
 
 [node name="VictorySound" type="AudioStreamPlayer" parent="." unique_id=168962587]
+bus = &"SFX"

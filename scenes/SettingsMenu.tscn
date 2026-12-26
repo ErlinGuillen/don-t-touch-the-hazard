@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://8guarjq3taeu"]
+
+[ext_resource type="Script" uid="uid://qfi6wbmtlf7q" path="res://scripts/settings_menu.gd" id="1_05p07"]
+
+[node name="SettingsMenu" type="Control" unique_id=736576099]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_05p07")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=669732819]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=656298910]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=542390052]
+layout_mode = 2
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="MasterLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2026115250]
+layout_mode = 2
+text = "Master Volume"
+horizontal_alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="CenterContainer/VBoxContainer" unique_id=37082198]
+custom_minimum_size = Vector2(240, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SfxLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1490381694]
+layout_mode = 2
+text = "Sound Effects Volume"
+horizontal_alignment = 1
+
+[node name="SfxSlider" type="HSlider" parent="CenterContainer/VBoxContainer" unique_id=395645439]
+custom_minimum_size = Vector2(240, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1609400119]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"

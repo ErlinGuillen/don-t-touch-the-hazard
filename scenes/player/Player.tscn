@@ -29,5 +29,7 @@ script = ExtResource("3_4kuee")
 script = ExtResource("4_524rm")
 
 [node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=860189825]
+bus = &"SFX"
 
 [node name="LandSound" type="AudioStreamPlayer" parent="." unique_id=387136504]
+bus = &"SFX"
