@@ -5,9 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://c2b5fakeov7t0" path="res://scenes/Finish.tscn" id="3_rd8yo"]
 [ext_resource type="PackedScene" uid="uid://bcpt6ldrdvf78" path="res://scenes/ui/VictoryScreen.tscn" id="4_h7kxv"]
 [ext_resource type="PackedScene" uid="uid://h4tdcibum03n" path="res://scenes/PauseMenu.tscn" id="5_h7kxv"]
+[ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazard.gd" id="6_a5anj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gsbbr"]
 size = Vector2(640, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uq7hp"]
+size = Vector2(2000, 40)
 
 [node name="Level01" type="Node2D" unique_id=906468093]
 
@@ -63,3 +67,12 @@ next_level_scene = "uid://b0fc8ecas8b7b"
 
 [node name="PauseMenu" parent="." unique_id=1868512586 instance=ExtResource("5_h7kxv")]
 visible = false
+
+[node name="FallZone" type="Area2D" parent="." unique_id=1892114241]
+position = Vector2(320, 440)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("6_a5anj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=155233185]
+shape = SubResource("RectangleShape2D_uq7hp")
