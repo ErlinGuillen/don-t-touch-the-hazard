@@ -40,7 +40,7 @@ offset_top = -34.0
 offset_right = 90.0
 offset_bottom = -32.0
 offset_transform_enabled = true
-color = Color(0.8352941, 0.5019608, 1, 1)
+color = Color(0, 0.8980392, 1, 1)
 
 [node name="SoftGlow" type="ColorRect" parent="Ground" unique_id=1004316767]
 offset_left = -90.0
@@ -48,7 +48,7 @@ offset_top = -32.0
 offset_right = 90.0
 offset_bottom = -30.0
 offset_transform_enabled = true
-color = Color(0.8352941, 0.5019608, 1, 0.3019608)
+color = Color(0, 0.8980392, 1, 0.3019608)
 
 [node name="Ground2" type="StaticBody2D" parent="." unique_id=845598064]
 position = Vector2(350, 326)
@@ -69,7 +69,7 @@ offset_top = -34.0
 offset_right = 90.0
 offset_bottom = -32.0
 offset_transform_enabled = true
-color = Color(0.8352941, 0.5019608, 1, 1)
+color = Color(0, 0.8980392, 1, 1)
 
 [node name="SoftGlow" type="ColorRect" parent="Ground2" unique_id=917904776]
 offset_left = -90.0
@@ -77,7 +77,7 @@ offset_top = -32.0
 offset_right = 90.0
 offset_bottom = -30.0
 offset_transform_enabled = true
-color = Color(0.8352941, 0.5019608, 1, 0.3019608)
+color = Color(0, 0.8980392, 1, 0.3019608)
 
 [node name="Ground3" type="StaticBody2D" parent="." unique_id=896496146]
 position = Vector2(564, 326)
@@ -98,7 +98,7 @@ offset_top = -34.0
 offset_right = 76.0
 offset_bottom = -32.0
 offset_transform_enabled = true
-color = Color(0.8352941, 0.5019608, 1, 1)
+color = Color(0, 0.8980392, 1, 1)
 
 [node name="SoftGlow" type="ColorRect" parent="Ground3" unique_id=261727116]
 offset_left = -76.0
@@ -106,7 +106,7 @@ offset_top = -32.0
 offset_right = 76.0
 offset_bottom = -30.0
 offset_transform_enabled = true
-color = Color(0.8352941, 0.5019608, 1, 0.3019608)
+color = Color(0, 0.8980392, 1, 0.3019608)
 
 [node name="Spike01" parent="." unique_id=776498373 instance=ExtResource("2_huc75")]
 position = Vector2(130, 284)

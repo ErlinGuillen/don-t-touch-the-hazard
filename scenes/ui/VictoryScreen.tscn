@@ -33,16 +33,19 @@ theme_override_font_sizes/font_size = 40
 text = "LEVEL COMPLETE!"
 
 [node name="NextLevelButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1224064835]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Next Level"
 
 [node name="ReplayButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=886570281]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Replay
 
 "
 
 [node name="MainMenuButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1685516530]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Main Menu"
 

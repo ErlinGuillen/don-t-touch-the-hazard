@@ -64,7 +64,7 @@ func _apply_style() -> void:
 		slider.add_theme_stylebox_override("grabber_area", _make_box(accent_color, border_color))
 		slider.add_theme_stylebox_override("grabber_area_highlight", _make_box(Color.WHITE, accent_color))
 
-	back_button.custom_minimum_size = Vector2(160, 40)
+	back_button.custom_minimum_size = Vector2(180, 40)
 	back_button.add_theme_stylebox_override("normal", _make_box(Color("14143a"), border_color))
 	back_button.add_theme_stylebox_override("hover", _make_box(Color("2a1055"), accent_color))
 	back_button.add_theme_stylebox_override("pressed", _make_box(Color("0066ff"), accent_color))
