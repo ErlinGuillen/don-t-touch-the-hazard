@@ -3,7 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://dvc6u4583o2w6" path="res://scenes/player/Player.tscn" id="1_i2pqh"]
 [ext_resource type="PackedScene" uid="uid://p8qk1tdfm6cv" path="res://scenes/hazards/Hazard.tscn" id="2_gsbbr"]
 [ext_resource type="PackedScene" uid="uid://c2b5fakeov7t0" path="res://scenes/Finish.tscn" id="3_rd8yo"]
-[ext_resource type="PackedScene" uid="uid://bcpt6ldrdvf78" path="res://scenes/ui/victory_screen.tscn" id="4_h7kxv"]
+[ext_resource type="PackedScene" uid="uid://bcpt6ldrdvf78" path="res://scenes/ui/VictoryScreen.tscn" id="4_h7kxv"]
+[ext_resource type="PackedScene" uid="uid://h4tdcibum03n" path="res://scenes/PauseMenu.tscn" id="5_h7kxv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gsbbr"]
 size = Vector2(640, 68)
@@ -59,3 +60,6 @@ victory_screen = NodePath("../VictoryScreen")
 [node name="VictoryScreen" parent="." unique_id=998567627 instance=ExtResource("4_h7kxv")]
 visible = false
 next_level_scene = "uid://b0fc8ecas8b7b"
+
+[node name="PauseMenu" parent="." unique_id=1868512586 instance=ExtResource("5_h7kxv")]
+visible = false

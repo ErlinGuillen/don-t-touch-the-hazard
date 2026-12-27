@@ -5,7 +5,6 @@
 
 [node name="VictoryScreen" type="CanvasLayer" unique_id=998567627]
 script = ExtResource("1_dtet5")
-spacing = 12
 victory_stream = ExtResource("2_lcvyk")
 
 [node name="Overlay" type="ColorRect" parent="." unique_id=1282798979]

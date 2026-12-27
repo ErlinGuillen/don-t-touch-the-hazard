@@ -7,12 +7,12 @@ extends CanvasLayer
 @export_file("*.tscn") var next_level_scene: String = "res://scenes/Level02.tscn"
 
 @export_group("Colors")
-@export var overlay_color: Color = Color("0b0b1ae6")
+@export var overlay_color: Color = Color("0b0b1ad9")
 @export var accent_color: Color = Color("00e5ff")
 @export var border_color: Color = Color("b026ff")
 
 @export_group("Layout")
-@export_range(8, 48, 4) var spacing: int = 24
+@export_range(8, 48, 4) var spacing: int = 16
 
 @export_group("Sound")
 @export var victory_stream: AudioStream
@@ -79,7 +79,7 @@ func _apply_style() -> void:
 
 
 func _style_button(button: Button) -> void:
-	button.custom_minimum_size = Vector2(160, 40)
+	button.custom_minimum_size = Vector2(180, 40)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.add_theme_stylebox_override("normal", _make_box(Color("14143a"), border_color))
 	button.add_theme_stylebox_override("hover", _make_box(Color("2a1055"), accent_color))
