@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/disappearing_platform.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(60, 12)
+
+[sub_resource type="RectangleShape2D" id="detect"]
+size = Vector2(60, 16)
+
+[node name="DisappearingPlatform" type="StaticBody2D"]
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Detector" type="Area2D" parent="."]
+position = Vector2(0, -14)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector"]
+shape = SubResource("detect")

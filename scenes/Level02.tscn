@@ -125,7 +125,7 @@ victory_screen = NodePath("../VictoryScreen")
 [node name="VictoryScreen" parent="." unique_id=998567627 instance=ExtResource("4_w661m")]
 visible = false
 main_menu_scene = "uid://d12m68ci86gdc"
-next_level_scene = "uid://by8ni8g0ci2kq"
+next_level_scene = "res://scenes/Level03.tscn"
 
 [node name="PauseMenu" parent="." unique_id=1868512586 instance=ExtResource("5_huc75")]
 visible = false

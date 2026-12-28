@@ -9,6 +9,8 @@ extends CanvasLayer
 @onready var restart_button: Button = $Overlay/CenterContainer/VBoxContainer/RestartButton
 @onready var main_menu_button: Button = $Overlay/CenterContainer/VBoxContainer/MainMenuButton
 
+var pause_button: Button
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # Keep working while paused
@@ -16,7 +18,13 @@ func _ready() -> void:
 	restart_button.pressed.connect(_on_restart_pressed)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
 	_apply_style()
+	_make_pause_button()
 	hide()
+
+
+func _process(_delta: float) -> void:
+	# Hidden while the Pause Menu or Victory Screen is up
+	pause_button.visible = not get_tree().paused
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -26,11 +34,39 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if visible:
 		_resume()
-	elif not get_tree().paused:  # Don't open over the Victory Screen
-		show()
-		get_tree().paused = true
+	else:
+		_pause()
 
 	get_viewport().set_input_as_handled()
+
+
+func _pause() -> void:
+	if get_tree().paused:  # Don't open over the Victory Screen
+		return
+	show()
+	get_tree().paused = true
+
+
+# Its own CanvasLayer, so it stays visible while the Pause Menu is hidden
+func _make_pause_button() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	pause_button = Button.new()
+	pause_button.text = "Pause"
+	pause_button.position = Vector2(568, 8)
+	pause_button.size = Vector2(64, 28)
+	pause_button.focus_mode = Control.FOCUS_NONE  # Space must only jump
+	pause_button.add_theme_stylebox_override("normal", _make_box("14143a", "b026ff"))
+	pause_button.add_theme_stylebox_override("hover", _make_box("2a1055", "00e5ff"))
+	pause_button.add_theme_stylebox_override("pressed", _make_box("0066ff", "00e5ff"))
+	pause_button.add_theme_color_override("font_color", Color("00e5ff"))
+	pause_button.pressed.connect(_on_pause_button_pressed)
+	layer.add_child(pause_button)
+
+
+func _on_pause_button_pressed() -> void:
+	Sfx.play_click()
+	_pause()
 
 
 func _resume() -> void:
