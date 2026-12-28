@@ -57,7 +57,7 @@ func _on_main_menu_pressed() -> void:
 
 func _apply_style() -> void:
 	overlay.color = Color("0b0b1ad9")  # Navy, slightly see-through
-	box.add_theme_constant_override("separation", 16)
+	box.add_theme_constant_override("separation", 12)
 	title.add_theme_font_size_override("font_size", 40)
 	title.add_theme_color_override("font_color", Color("00e5ff"))
 	title.add_theme_color_override("font_outline_color", Color("b026ff"))

@@ -12,7 +12,7 @@ extends CanvasLayer
 @export var border_color: Color = Color("b026ff")
 
 @export_group("Layout")
-@export_range(8, 48, 4) var spacing: int = 16
+@export_range(8, 48, 4) var spacing: int = 12
 
 @export_group("Sound")
 @export var victory_stream: AudioStream

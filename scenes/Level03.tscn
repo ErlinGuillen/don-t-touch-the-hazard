@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://by8ni8g0ci2kq"]
+
+[ext_resource type="PackedScene" uid="uid://dvc6u4583o2w6" path="res://scenes/player/Player.tscn" id="1_v0oef"]
+[ext_resource type="PackedScene" uid="uid://p8qk1tdfm6cv" path="res://scenes/hazards/Hazard.tscn" id="2_huc75"]
+[ext_resource type="PackedScene" uid="uid://c2b5fakeov7t0" path="res://scenes/Finish.tscn" id="3_dlhnw"]
+[ext_resource type="PackedScene" uid="uid://bcpt6ldrdvf78" path="res://scenes/ui/VictoryScreen.tscn" id="4_w661m"]
+[ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazard.gd" id="5_f6c4b"]
+[ext_resource type="PackedScene" uid="uid://h4tdcibum03n" path="res://scenes/PauseMenu.tscn" id="5_huc75"]
+
+[sub_resource type="RectangleShape2D" id="R_Ground"]
+size = Vector2(130, 68)
+
+[sub_resource type="RectangleShape2D" id="R_Ground2"]
+size = Vector2(60, 92)
+
+[sub_resource type="RectangleShape2D" id="R_Ground3"]
+size = Vector2(132, 116)
+
+[sub_resource type="RectangleShape2D" id="R_Ground4"]
+size = Vector2(140, 92)
+
+[sub_resource type="RectangleShape2D" id="R_fall"]
+size = Vector2(2000, 40)
+
+[node name="Level03" type="Node2D" unique_id=1662883369]
+
+[node name="Player" parent="." unique_id=580484048 instance=ExtResource("1_v0oef")]
+position = Vector2(30, 270)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1783666893]
+position = Vector2(65, 326)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=530362876]
+shape = SubResource("R_Ground")
+
+[node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1516355357]
+offset_left = -65.0
+offset_top = -34.0
+offset_right = 65.0
+offset_bottom = 34.0
+color = Color(0.16470589, 0.0627451, 0.33333334, 1)
+
+[node name="TopEdge" type="ColorRect" parent="Ground" unique_id=2139068473]
+offset_left = -65.0
+offset_top = -34.0
+offset_right = 65.0
+offset_bottom = -32.0
+color = Color(0.22, 1, 0.55, 1)
+
+[node name="SoftGlow" type="ColorRect" parent="Ground" unique_id=1713200144]
+offset_left = -65.0
+offset_top = -32.0
+offset_right = 65.0
+offset_bottom = -30.0
+color = Color(0.22, 1, 0.55, 0.3)
+
+[node name="Ground2" type="StaticBody2D" parent="." unique_id=995647724]
+position = Vector2(216, 314)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2" unique_id=1964510638]
+shape = SubResource("R_Ground2")
+
+[node name="ColorRect" type="ColorRect" parent="Ground2" unique_id=494935933]
+offset_left = -30.0
+offset_top = -46.0
+offset_right = 30.0
+offset_bottom = 46.0
+color = Color(0.16470589, 0.0627451, 0.33333334, 1)
+
+[node name="TopEdge" type="ColorRect" parent="Ground2" unique_id=1264454012]
+offset_left = -30.0
+offset_top = -46.0
+offset_right = 30.0
+offset_bottom = -44.0
+color = Color(0.22, 1, 0.55, 1)
+
+[node name="SoftGlow" type="ColorRect" parent="Ground2" unique_id=1320197472]
+offset_left = -30.0
+offset_top = -44.0
+offset_right = 30.0
+offset_bottom = -42.0
+color = Color(0.22, 1, 0.55, 0.3)
+
+[node name="Ground3" type="StaticBody2D" parent="." unique_id=1125560992]
+position = Vector2(374, 302)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground3" unique_id=1977566481]
+shape = SubResource("R_Ground3")
+
+[node name="ColorRect" type="ColorRect" parent="Ground3" unique_id=1686403977]
+offset_left = -66.0
+offset_top = -58.0
+offset_right = 66.0
+offset_bottom = 58.0
+color = Color(0.16470589, 0.0627451, 0.33333334, 1)
+
+[node name="TopEdge" type="ColorRect" parent="Ground3" unique_id=833459645]
+offset_left = -66.0
+offset_top = -58.0
+offset_right = 66.0
+offset_bottom = -56.0
+color = Color(0.22, 1, 0.55, 1)
+
+[node name="SoftGlow" type="ColorRect" parent="Ground3" unique_id=1799994089]
+offset_left = -66.0
+offset_top = -56.0
+offset_right = 66.0
+offset_bottom = -54.0
+color = Color(0.22, 1, 0.55, 0.3)
+
+[node name="Ground4" type="StaticBody2D" parent="." unique_id=38342640]
+position = Vector2(570, 314)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground4" unique_id=1662233626]
+shape = SubResource("R_Ground4")
+
+[node name="ColorRect" type="ColorRect" parent="Ground4" unique_id=32147343]
+offset_left = -70.0
+offset_top = -46.0
+offset_right = 70.0
+offset_bottom = 46.0
+color = Color(0.16470589, 0.0627451, 0.33333334, 1)
+
+[node name="TopEdge" type="ColorRect" parent="Ground4" unique_id=1623453301]
+offset_left = -70.0
+offset_top = -46.0
+offset_right = 70.0
+offset_bottom = -44.0
+color = Color(0.22, 1, 0.55, 1)
+
+[node name="SoftGlow" type="ColorRect" parent="Ground4" unique_id=888726642]
+offset_left = -70.0
+offset_top = -44.0
+offset_right = 70.0
+offset_bottom = -42.0
+color = Color(0.22, 1, 0.55, 0.3)
+
+[node name="Spike01" parent="." unique_id=1232528368 instance=ExtResource("2_huc75")]
+position = Vector2(374, 236)
+
+[node name="Spike02" parent="." unique_id=123712097 instance=ExtResource("2_huc75")]
+position = Vector2(574, 260)
+
+[node name="Finish" parent="." unique_id=832138617 node_paths=PackedStringArray("victory_screen") instance=ExtResource("3_dlhnw")]
+position = Vector2(620, 253.5)
+priority = -1
+victory_screen = NodePath("../VictoryScreen")
+
+[node name="VictoryScreen" parent="." unique_id=1496232100 instance=ExtResource("4_w661m")]
+visible = false
+main_menu_scene = "uid://d12m68ci86gdc"
+next_level_scene = ""
+
+[node name="PauseMenu" parent="." unique_id=1021524674 instance=ExtResource("5_huc75")]
+visible = false
+
+[node name="FallZone" type="Area2D" parent="." unique_id=359969455]
+position = Vector2(320, 440)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("5_f6c4b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=445806003]
+shape = SubResource("R_fall")
