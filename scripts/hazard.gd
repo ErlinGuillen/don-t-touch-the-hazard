@@ -7,5 +7,4 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		Sfx.play_hazard()
-		get_tree().reload_current_scene.call_deferred()
+		body.respawn()

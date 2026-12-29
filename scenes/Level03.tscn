@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://bcpt6ldrdvf78" path="res://scenes/ui/VictoryScreen.tscn" id="4_w661m"]
 [ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazard.gd" id="5_f6c4b"]
 [ext_resource type="PackedScene" uid="uid://h4tdcibum03n" path="res://scenes/PauseMenu.tscn" id="5_huc75"]
+[ext_resource type="Script" uid="uid://ccj5kdf1n53e4" path="res://scripts/checkpoint.gd" id="7_spjnk"]
+[ext_resource type="Texture2D" uid="uid://dw3mfh42wqgsq" path="res://assets/effects/checkpoint.png" id="8_pj82v"]
 
 [sub_resource type="RectangleShape2D" id="R_Ground"]
 size = Vector2(130, 68)
@@ -21,6 +23,9 @@ size = Vector2(140, 92)
 
 [sub_resource type="RectangleShape2D" id="R_fall"]
 size = Vector2(2000, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spjnk"]
+size = Vector2(16, 32)
 
 [node name="Level03" type="Node2D" unique_id=54650471]
 
@@ -162,3 +167,17 @@ script = ExtResource("5_f6c4b")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=896814991]
 shape = SubResource("R_fall")
+
+[node name="Checkpoint1" type="Area2D" parent="." unique_id=1117351070]
+position = Vector2(325, 228)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("7_spjnk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint1" unique_id=595589632]
+shape = SubResource("RectangleShape2D_spjnk")
+
+[node name="Sprite2D" type="Sprite2D" parent="Checkpoint1" unique_id=301516004]
+texture = ExtResource("8_pj82v")
+hframes = 4
+vframes = 4

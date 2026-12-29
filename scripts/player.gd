@@ -18,8 +18,12 @@ extends CharacterBody2D
 @onready var jump_sound: AudioStreamPlayer = $JumpSound
 @onready var land_sound: AudioStreamPlayer = $LandSound
 
+var respawn_position: Vector2
+var is_respawning: bool = false
+
 
 func _ready() -> void:
+	respawn_position = global_position
 	jump_sound.stream = jump_stream
 	jump_sound.volume_db = jump_volume_db
 	land_sound.stream = land_stream
@@ -48,3 +52,24 @@ func _physics_process(delta: float) -> void:
 
 	if was_in_air and is_on_floor() and fall_speed >= min_landing_speed:
 		land_sound.play()
+		
+
+func set_checkpoint(new_position: Vector2) -> void:
+	respawn_position = new_position
+
+
+func respawn() -> void:
+	if is_respawning:  # Ignore a second hazard hit
+		return
+	is_respawning = true
+	Sfx.play_hazard()
+	_move_to_respawn.call_deferred()
+
+
+func _move_to_respawn() -> void:
+	global_position = respawn_position
+	velocity = Vector2.ZERO
+	reset_physics_interpolation()
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	is_respawning = false
