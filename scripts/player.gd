@@ -21,6 +21,9 @@ extends CharacterBody2D
 var respawn_position: Vector2
 var is_respawning: bool = false
 
+@export var death_bottom: Texture2D
+@export var death_side: Texture2D
+@export var death_top: Texture2D
 
 func _ready() -> void:
 	respawn_position = global_position
@@ -31,6 +34,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_respawning:  # Stand still while dying
+		return
+		
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -58,18 +64,42 @@ func set_checkpoint(new_position: Vector2) -> void:
 	respawn_position = new_position
 
 
-func respawn() -> void:
-	if is_respawning:  # Ignore a second hazard hit
+func respawn(hazard: Node2D) -> void:
+	if is_respawning:
 		return
 	is_respawning = true
 	Sfx.play_hazard()
-	_move_to_respawn.call_deferred()
 
+	var offset: Vector2 = hazard.global_position - global_position
+	var death: Sprite2D = $DeathSprite
+	death.flip_h = false
+	if hazard.name == "FallZone":
+		death.texture = death_bottom
+	elif absf(offset.x) > absf(offset.y):
+		death.texture = death_side
+		death.flip_h = offset.x > 0.0  # Mirror for the right side
+	elif offset.y > 0.0:
+		death.texture = death_bottom
+	else:
+		death.texture = death_top
+
+	death.frame = 0
+	death.show()
+	$Sprite2D.hide()
+	$Glow.hide()
+
+	var tween := create_tween()
+	tween.tween_property(death, "frame", 8, 0.45)
+	tween.tween_callback(_move_to_respawn)
+	
 
 func _move_to_respawn() -> void:
 	global_position = respawn_position
 	velocity = Vector2.ZERO
 	reset_physics_interpolation()
+	$DeathSprite.hide()
+	$Sprite2D.show()
+	$Glow.show()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	is_respawning = false

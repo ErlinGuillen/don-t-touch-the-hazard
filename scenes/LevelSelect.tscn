@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b53n4eykl7ryw"]
+
+[ext_resource type="Script" uid="uid://duk7fq1j4y4w0" path="res://scripts/level_select.gd" id="1_sf6f5"]
+
+[node name="LevelSelect" type="Control" unique_id=765812529]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sf6f5")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=603274627]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=941053612]
+layout_mode = 2
+
+[node name="LevelSelectLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1807833425]
+layout_mode = 2
+text = "LEVEL SELECT"
+
+[node name="LevelGrid" type="GridContainer" parent="CenterContainer/VBoxContainer" unique_id=1995486781]
+layout_mode = 2
+columns = 3
+
+[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=520301056]
+layout_mode = 2
+text = "Back
+"

@@ -43,6 +43,7 @@ func show_screen() -> void:
 	if visible:
 		return
 	show()
+	LevelProgress.complete(get_tree().current_scene.scene_file_path)
 	victory_sound.play()
 	get_tree().paused = true
 

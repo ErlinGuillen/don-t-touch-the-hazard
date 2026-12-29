@@ -4,8 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://dalxyobk6l5kf" path="res://assets/player/player_orb.png" id="1_wr5hl"]
 [ext_resource type="Script" uid="uid://4odkxosdtj4" path="res://scripts/player_glow.gd" id="3_4kuee"]
 [ext_resource type="Script" uid="uid://nmlg7qvr6r4l" path="res://scripts/landing_puff.gd" id="4_524rm"]
+[ext_resource type="Texture2D" uid="uid://cxxu83sfvu5el" path="res://assets/effects/player_orb_died_if_reach_top_hazard.png" id="4_pn6s4"]
 [ext_resource type="AudioStream" uid="uid://bfcxqbffdos1j" path="res://assets/audio/jump.wav" id="5_c3xxp"]
+[ext_resource type="Texture2D" uid="uid://do6jd6a0kry4j" path="res://assets/effects/player_orb_died_if_reach_bottom_hazard.png" id="6_7oing"]
 [ext_resource type="AudioStream" uid="uid://bixuv0acg38f6" path="res://assets/audio/land.wav" id="6_npwbq"]
+[ext_resource type="Texture2D" uid="uid://ddimme2gjrpqh" path="res://assets/effects/player_orb_died_if_reach_left_and_right_hazard.png" id="7_npwbq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gfjak"]
 radius = 7.0
@@ -15,6 +18,9 @@ collision_layer = 2
 script = ExtResource("1_gfjak")
 jump_stream = ExtResource("5_c3xxp")
 land_stream = ExtResource("6_npwbq")
+death_bottom = ExtResource("4_pn6s4")
+death_side = ExtResource("7_npwbq")
+death_top = ExtResource("6_7oing")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2045226141]
 texture = ExtResource("1_wr5hl")
@@ -33,3 +39,8 @@ bus = &"SFX"
 
 [node name="LandSound" type="AudioStreamPlayer" parent="." unique_id=387136504]
 bus = &"SFX"
+
+[node name="DeathSprite" type="Sprite2D" parent="." unique_id=632874700]
+visible = false
+hframes = 3
+vframes = 3

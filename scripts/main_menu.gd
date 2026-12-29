@@ -11,16 +11,18 @@ extends Control
 @onready var play_button: Button = $CenterContainer/VBoxContainer/PlayButton
 @onready var settings_button: Button = $CenterContainer/VBoxContainer/SettingsButton
 @onready var quit_button: Button = $CenterContainer/VBoxContainer/QuitButton
-
+@onready var level_select_button: Button = $CenterContainer/VBoxContainer/LevelSelectButton
 
 func _ready() -> void:
 	_style_button(play_button)
 	_style_button(settings_button)
 	_style_button(quit_button)
+	_style_button(level_select_button)
 
 	play_button.pressed.connect(_on_play_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
+	level_select_button.pressed.connect(_on_level_select_pressed)
 
 	# A browser game can't close its own tab, so hide Quit on the Web
 	if OS.has_feature("web"):
@@ -39,6 +41,11 @@ func _on_settings_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+	
+	
+func _on_level_select_pressed() -> void:
+	Sfx.play_click()
+	get_tree().change_scene_to_file("res://scenes/LevelSelect.tscn")
 
 
 func _style_button(button: Button) -> void:

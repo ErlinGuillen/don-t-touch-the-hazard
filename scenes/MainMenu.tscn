@@ -52,6 +52,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Quit"
 
+[node name="LevelSelectButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1060651183]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Level Select"
+
 [node name="VersionLabel" type="Label" parent="." unique_id=616341692]
 layout_mode = 1
 anchors_preset = 3
@@ -63,4 +69,4 @@ offset_left = -40.0
 offset_top = -23.0
 grow_horizontal = 0
 grow_vertical = 0
-text = "v0.2.3"
+text = "v0.2.4"

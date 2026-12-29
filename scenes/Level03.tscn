@@ -140,10 +140,7 @@ offset_right = 70.0
 offset_bottom = -42.0
 color = Color(0.22, 1, 0.55, 0.3)
 
-[node name="Spike01" parent="." unique_id=1430383656 instance=ExtResource("2_huc75")]
-position = Vector2(374, 236)
-
-[node name="Spike02" parent="." unique_id=776498373 instance=ExtResource("2_huc75")]
+[node name="Spike01" parent="." unique_id=776498373 instance=ExtResource("2_huc75")]
 position = Vector2(507, 260)
 
 [node name="Finish" parent="." unique_id=1388775838 node_paths=PackedStringArray("victory_screen") instance=ExtResource("3_dlhnw")]
@@ -169,7 +166,7 @@ script = ExtResource("5_f6c4b")
 shape = SubResource("R_fall")
 
 [node name="Checkpoint1" type="Area2D" parent="." unique_id=1117351070]
-position = Vector2(325, 228)
+position = Vector2(374, 228)
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("7_spjnk")
