@@ -7,6 +7,8 @@ extends Node2D
 
 @onready var player: CharacterBody2D = get_parent()
 
+@export var puff_texture: Texture2D
+
 var was_on_floor: bool = true
 var time_left: float = 0.0
 var landing_spot: Vector2 = Vector2.ZERO
@@ -29,15 +31,13 @@ func _process(delta: float) -> void:
 	time_left = maxf(time_left - delta, 0.0)
 	queue_redraw()
 
-
 func _draw() -> void:
-	if time_left <= 0.0:
+	if time_left <= 0.0 or puff_texture == null:
 		return  # Nothing to draw
 
 	var progress: float = 1.0 - time_left / duration  # Goes from 0 to 1
-	var color: Color = puff_color
-	color.a = 1.0 - progress  # Fade out
-
-	for side: float in [-1.0, -0.5, 0.5, 1.0]:
-		var offset := Vector2(side * spread * progress, -4.0 * progress * absf(side))
-		draw_rect(Rect2((landing_spot + offset).round() - Vector2(1, 2), Vector2(2, 2)), color)
+	# Skip the two empty frames and play frames 2 to 9
+	var frame: int = mini(2 + int(progress * 8.0), 9)
+	var source := Rect2((frame % 2) * 24, (frame / 2) * 3, 24, 3)
+	var target := Rect2(landing_spot.round() - Vector2(12, 3), Vector2(24, 3))
+	draw_texture_rect_region(puff_texture, target, source)

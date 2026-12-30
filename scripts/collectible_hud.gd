@@ -18,9 +18,16 @@ func _ready() -> void:
 
 
 func _setup() -> void:
+	var level: String = get_tree().current_scene.scene_file_path
+	var saved: Array = LevelProgress.collected_ids(level)
 	for item in get_tree().get_nodes_in_group("collectibles"):
-		item.collected.connect(_on_collected)
 		_total += 1
+		if saved.has(String(item.name)):  # Already collected earlier
+			_count += 1
+			item.queue_free()
+		else:
+			item.collected.connect(_on_collected)
+	LevelProgress.save_total(level, _total)
 	_update_label()
 
 
@@ -34,7 +41,3 @@ func _update_label() -> void:
 	if _total > 0 and _count == _total:
 		_label.text += "\n★ ALL COLLECTED! ★"
 		_label.add_theme_color_override("font_color", Color("ffe066"))
-
-
-func save_result() -> void:
-	LevelProgress.save_collectibles(get_tree().current_scene.scene_file_path, _count, _total)

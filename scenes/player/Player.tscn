@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://do6jd6a0kry4j" path="res://assets/effects/player_orb_died_if_reach_bottom_hazard.png" id="6_7oing"]
 [ext_resource type="AudioStream" uid="uid://bixuv0acg38f6" path="res://assets/audio/land.wav" id="6_npwbq"]
 [ext_resource type="Texture2D" uid="uid://ddimme2gjrpqh" path="res://assets/effects/player_orb_died_if_reach_left_and_right_hazard.png" id="7_npwbq"]
+[ext_resource type="Texture2D" uid="uid://1cdou75evfug" path="res://assets/effects/landing_puff.png" id="10_7oing"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gfjak"]
 radius = 7.0
@@ -33,6 +34,8 @@ script = ExtResource("3_4kuee")
 
 [node name="LandingPuff" type="Node2D" parent="." unique_id=556759896]
 script = ExtResource("4_524rm")
+spread = 12.0
+puff_texture = ExtResource("10_7oing")
 
 [node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=860189825]
 bus = &"SFX"

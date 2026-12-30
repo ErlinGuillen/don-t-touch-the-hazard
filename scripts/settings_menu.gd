@@ -34,11 +34,12 @@ func _ready() -> void:
 
 func _on_master_changed(value: float) -> void:
 	AudioServer.set_bus_volume_linear(master_bus, value)
+	LevelProgress.save_volume("Master", value)
 
 
 func _on_sfx_changed(value: float) -> void:
 	AudioServer.set_bus_volume_linear(sfx_bus, value)
-
+	LevelProgress.save_volume("SFX", value)
 
 # Play a sample when the player lets go, so they can hear the level
 func _on_sfx_drag_ended(_value_changed: bool) -> void:

@@ -18,6 +18,9 @@ func _ready() -> void:
 	hazard_sound.volume_db = hazard_volume_db
 	click_sound.stream = click_stream
 	click_sound.volume_db = click_volume_db
+	for bus_name in ["Master", "SFX"]:
+		var bus: int = AudioServer.get_bus_index(bus_name)
+		AudioServer.set_bus_volume_linear(bus, LevelProgress.get_volume(bus_name))
 
 
 func play_hazard() -> void:

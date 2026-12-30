@@ -194,15 +194,20 @@ position = Vector2(507, 260)
 
 [node name="Gem1" parent="Collectibles" unique_id=933130230 instance=ExtResource("10_2kewb")]
 position = Vector2(109, 276)
+frames_per_second = null
 
 [node name="Gem2" parent="Collectibles" unique_id=1302749593 instance=ExtResource("10_2kewb")]
 position = Vector2(216, 252)
+frames_per_second = null
 
 [node name="Gem3" parent="Collectibles" unique_id=1685561240 instance=ExtResource("10_2kewb")]
 position = Vector2(329, 228)
+frames_per_second = null
 
 [node name="Gem4" parent="Collectibles" unique_id=1043803727 instance=ExtResource("10_2kewb")]
 position = Vector2(419, 228)
+frames_per_second = null
 
 [node name="Gem5" parent="Collectibles" unique_id=943909090 instance=ExtResource("10_2kewb")]
 position = Vector2(546, 252)
+frames_per_second = null

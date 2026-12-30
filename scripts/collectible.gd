@@ -15,6 +15,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if _taken or not body.is_in_group("player"):
 		return
 	_taken = true
+	LevelProgress.collect(get_tree().current_scene.scene_file_path, name)
 	Sfx.play_click()
 	collected.emit()
 	queue_free()

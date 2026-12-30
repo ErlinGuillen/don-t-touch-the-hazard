@@ -44,7 +44,6 @@ func show_screen() -> void:
 		return
 	show()
 	LevelProgress.complete(get_tree().current_scene.scene_file_path)
-	get_tree().call_group("collectible_hud", "save_result")
 	victory_sound.play()
 	get_tree().paused = true
 
