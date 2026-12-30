@@ -89,7 +89,7 @@ func respawn(hazard: Node2D) -> void:
 	$Glow.hide()
 
 	var tween := create_tween()
-	tween.tween_property(death, "frame", 8, 0.45)
+	tween.tween_property(death, "frame", 8, 0.25)
 	tween.tween_callback(_move_to_respawn)
 	
 

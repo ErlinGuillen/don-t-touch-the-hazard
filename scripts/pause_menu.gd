@@ -49,8 +49,8 @@ func _pause() -> void:
 
 # Its own CanvasLayer, so it stays visible while the Pause Menu is hidden
 func _make_pause_button() -> void:
-	var layer := CanvasLayer.new()
-	add_child(layer)
+	var button_layer := CanvasLayer.new()
+	add_child(button_layer)
 	pause_button = Button.new()
 	pause_button.text = "Pause"
 	pause_button.position = Vector2(568, 8)
@@ -61,7 +61,7 @@ func _make_pause_button() -> void:
 	pause_button.add_theme_stylebox_override("pressed", _make_box("0066ff", "00e5ff"))
 	pause_button.add_theme_color_override("font_color", Color("00e5ff"))
 	pause_button.pressed.connect(_on_pause_button_pressed)
-	layer.add_child(pause_button)
+	button_layer.add_child(pause_button)
 
 
 func _on_pause_button_pressed() -> void:

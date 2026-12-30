@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dlnbuhsn4bc87"]
+
+[ext_resource type="Script" uid="uid://dhxdp56e5l37h" path="res://scripts/collectible.gd" id="1_o8oug"]
+[ext_resource type="Texture2D" uid="uid://dlgaaff3d7so2" path="res://assets/effects/gold_gem.png" id="1_wfabg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o8oug"]
+radius = 6.0
+
+[node name="Gem" type="Area2D" unique_id=933130230]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_o8oug")
+
+[node name="CollisionShape2" type="CollisionShape2D" parent="." unique_id=712586014]
+shape = SubResource("CircleShape2D_o8oug")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=104607445]
+texture = ExtResource("1_wfabg")
+hframes = 4

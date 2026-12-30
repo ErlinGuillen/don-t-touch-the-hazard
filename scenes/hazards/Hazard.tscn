@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazard.gd" id="1_orbli"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y3cu0"]
-size = Vector2(8, 10)
+size = Vector2(1.78, 14.9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_orbli"]
+size = Vector2(2.5, 1.5)
 
 [node name="Hazard" type="Area2D" unique_id=776498373]
 collision_layer = 4
@@ -14,6 +17,16 @@ script = ExtResource("1_orbli")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=854839581]
 texture = ExtResource("1_ajsrp")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1675474105]
-position = Vector2(0, 3)
+[node name="LeftCollision" type="CollisionShape2D" parent="." unique_id=1971570002]
+position = Vector2(-3.5, 1)
+rotation = 0.4712389
 shape = SubResource("RectangleShape2D_y3cu0")
+
+[node name="RightCollision" type="CollisionShape2D" parent="." unique_id=821137100]
+position = Vector2(3.5, 1)
+rotation = -0.4712389
+shape = SubResource("RectangleShape2D_y3cu0")
+
+[node name="ToporBottomCollision" type="CollisionShape2D" parent="." unique_id=2108348671]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_orbli")

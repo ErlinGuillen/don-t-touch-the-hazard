@@ -26,3 +26,17 @@ static func complete(level_path: String) -> void:
 		var file := ConfigFile.new()
 		file.set_value("progress", "unlocked", count)
 		file.save(SAVE_PATH)
+
+
+static func best_collectibles(level_path: String) -> int:
+	var file := ConfigFile.new()
+	file.load(SAVE_PATH)
+	return file.get_value("collectibles", level_path, 0)
+
+
+static func save_collectibles(level_path: String, count: int, total: int) -> void:
+	var file := ConfigFile.new()
+	file.load(SAVE_PATH)
+	file.set_value("totals", level_path, total)
+	file.set_value("collectibles", level_path, maxi(count, best_collectibles(level_path)))
+	file.save(SAVE_PATH)
