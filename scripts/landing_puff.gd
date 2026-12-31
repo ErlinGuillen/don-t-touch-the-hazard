@@ -38,6 +38,6 @@ func _draw() -> void:
 	var progress: float = 1.0 - time_left / duration  # Goes from 0 to 1
 	# Skip the two empty frames and play frames 2 to 9
 	var frame: int = mini(2 + int(progress * 8.0), 9)
-	var source := Rect2((frame % 2) * 24, (frame / 2) * 3, 24, 3)
+	var source := Rect2((frame % 2) * 24, int(frame / 2.0) * 3, 24, 3)
 	var target := Rect2(landing_spot.round() - Vector2(12, 3), Vector2(24, 3))
 	draw_texture_rect_region(puff_texture, target, source)
