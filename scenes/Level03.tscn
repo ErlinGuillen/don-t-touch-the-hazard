@@ -82,7 +82,7 @@ offset_left = -65.0
 offset_top = -34.0
 offset_right = 65.0
 offset_bottom = -32.0
-color = Color(0.22, 1, 0.55, 1)
+color = Color(0.21960784, 1, 0.54901963, 1)
 
 [node name="SoftGlow" type="ColorRect" parent="Territories/Ground" unique_id=485529767]
 offset_left = -65.0
@@ -180,7 +180,7 @@ script = ExtResource("7_qm2bv")
 [node name="VictoryScreen" parent="HUDs" unique_id=32082704 instance=ExtResource("4_w661m")]
 visible = false
 main_menu_scene = "uid://d12m68ci86gdc"
-next_level_scene = ""
+next_level_scene = "res://scenes/Level04.tscn"
 
 [node name="PauseMenu" parent="HUDs" unique_id=542312447 instance=ExtResource("5_huc75")]
 visible = false

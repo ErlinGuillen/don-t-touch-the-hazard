@@ -9,6 +9,7 @@ const LEVELS: Array[String] = [
 	"res://scenes/levels/Level01.tscn",
 	"res://scenes/Level02.tscn",
 	"res://scenes/Level03.tscn",
+	"res://scenes/Level04.tscn",
 ]
 
 
@@ -30,6 +31,10 @@ static func _set_value(section: String, key: String, value: Variant) -> void:
 
 static func unlocked_count() -> int:
 	var count: int = int(_load().get_value("progress", "unlocked", 1))
+	# A level finished before a new one was added still unlocks the next one
+	for i in LEVELS.size():
+		if is_completed(LEVELS[i]):
+			count = maxi(count, i + 2)
 	return clampi(count, 1, LEVELS.size())
 
 
