@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://b0fc8ecas8b7b"]
 
-[ext_resource type="PackedScene" uid="uid://dvc6u4583o2w6" path="res://scenes/player/Player.tscn" id="1_v0oef"]
-[ext_resource type="PackedScene" uid="uid://p8qk1tdfm6cv" path="res://scenes/hazards/Hazard.tscn" id="2_huc75"]
-[ext_resource type="PackedScene" uid="uid://c2b5fakeov7t0" path="res://scenes/Finish.tscn" id="3_dlhnw"]
-[ext_resource type="PackedScene" uid="uid://bcpt6ldrdvf78" path="res://scenes/ui/VictoryScreen.tscn" id="4_w661m"]
-[ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazard.gd" id="5_f6c4b"]
-[ext_resource type="PackedScene" uid="uid://h4tdcibum03n" path="res://scenes/PauseMenu.tscn" id="5_huc75"]
-[ext_resource type="Script" uid="uid://dk5cjygq14y3y" path="res://scripts/collectible_hud.gd" id="7_dlhnw"]
-[ext_resource type="PackedScene" uid="uid://dlnbuhsn4bc87" path="res://scenes/Gem.tscn" id="8_w661m"]
+[ext_resource type="PackedScene" uid="uid://dvc6u4583o2w6" path="res://scenes/player/Player.tscn" id="1_jd50x"]
+[ext_resource type="PackedScene" uid="uid://c2b5fakeov7t0" path="res://scenes/Finish.tscn" id="2_yhqyr"]
+[ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazards/hazard.gd" id="3_vgw6l"]
+[ext_resource type="PackedScene" uid="uid://h4tdcibum03n" path="res://scenes/ui/PauseMenu.tscn" id="4_xtemh"]
+[ext_resource type="Script" uid="uid://dk5cjygq14y3y" path="res://scripts/ui/collectible_hud.gd" id="5_ikhbg"]
+[ext_resource type="PackedScene" uid="uid://bcpt6ldrdvf78" path="res://scenes/ui/VictoryScreen.tscn" id="6_p46lu"]
+[ext_resource type="PackedScene" uid="uid://dlnbuhsn4bc87" path="res://scenes/collectable/Gem.tscn" id="7_rgtix"]
+[ext_resource type="PackedScene" uid="uid://p8qk1tdfm6cv" path="res://scenes/hazards/Hazard.tscn" id="8_daall"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a5anj"]
 size = Vector2(2000, 40)
@@ -20,10 +20,10 @@ size = Vector2(152, 68)
 
 [node name="Level02" type="Node2D" unique_id=906468093]
 
-[node name="Player" parent="." unique_id=646761872 instance=ExtResource("1_v0oef")]
+[node name="Player" parent="." unique_id=646761872 instance=ExtResource("1_jd50x")]
 position = Vector2(70, 270)
 
-[node name="Finish" parent="." unique_id=500469249 node_paths=PackedStringArray("victory_screen") instance=ExtResource("3_dlhnw")]
+[node name="Finish" parent="." unique_id=500469249 node_paths=PackedStringArray("victory_screen") instance=ExtResource("2_yhqyr")]
 position = Vector2(610, 277.5)
 priority = -1
 victory_screen = NodePath("../HUDs/VictoryScreen")
@@ -32,47 +32,48 @@ victory_screen = NodePath("../HUDs/VictoryScreen")
 position = Vector2(320, 440)
 collision_layer = 4
 collision_mask = 2
-script = ExtResource("5_f6c4b")
+script = ExtResource("3_vgw6l")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=871671600]
 shape = SubResource("RectangleShape2D_a5anj")
 
 [node name="HUDs" type="Node2D" parent="." unique_id=111722507]
 
-[node name="PauseMenu" parent="HUDs" unique_id=1868512586 instance=ExtResource("5_huc75")]
-visible = false
-
-[node name="CollectibleHUD" type="CanvasLayer" parent="HUDs" unique_id=2082144572]
-script = ExtResource("7_dlhnw")
-
-[node name="VictoryScreen" parent="HUDs" unique_id=998567627 instance=ExtResource("4_w661m")]
+[node name="PauseMenu" parent="HUDs" unique_id=1868512586 instance=ExtResource("4_xtemh")]
 visible = false
 main_menu_scene = "uid://d12m68ci86gdc"
-next_level_scene = "res://scenes/Level03.tscn"
+
+[node name="CollectibleHUD" type="CanvasLayer" parent="HUDs" unique_id=2082144572]
+script = ExtResource("5_ikhbg")
+
+[node name="VictoryScreen" parent="HUDs" unique_id=998567627 instance=ExtResource("6_p46lu")]
+visible = false
+main_menu_scene = "uid://d12m68ci86gdc"
+next_level_scene = "uid://lse84qywdqid"
 
 [node name="Collectibles" type="Node2D" parent="." unique_id=511102919]
 
-[node name="Gem1" parent="Collectibles" unique_id=933130230 instance=ExtResource("8_w661m")]
+[node name="Gem1" parent="Collectibles" unique_id=933130230 instance=ExtResource("7_rgtix")]
 position = Vector2(175, 276)
 
-[node name="Gem2" parent="Collectibles" unique_id=1686681818 instance=ExtResource("8_w661m")]
+[node name="Gem2" parent="Collectibles" unique_id=1686681818 instance=ExtResource("7_rgtix")]
 position = Vector2(305, 276)
 
-[node name="Gem3" parent="Collectibles" unique_id=117463230 instance=ExtResource("8_w661m")]
+[node name="Gem3" parent="Collectibles" unique_id=117463230 instance=ExtResource("7_rgtix")]
 position = Vector2(395, 276)
 
-[node name="Gem4" parent="Collectibles" unique_id=634192647 instance=ExtResource("8_w661m")]
+[node name="Gem4" parent="Collectibles" unique_id=634192647 instance=ExtResource("7_rgtix")]
 position = Vector2(515, 276)
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1032001051]
 
-[node name="Spike01" parent="Obstacles" unique_id=776498373 instance=ExtResource("2_huc75")]
+[node name="Spike01" parent="Obstacles" unique_id=776498373 instance=ExtResource("8_daall")]
 position = Vector2(130, 284)
 
-[node name="Spike02" parent="Obstacles" unique_id=1191445019 instance=ExtResource("2_huc75")]
+[node name="Spike02" parent="Obstacles" unique_id=1191445019 instance=ExtResource("8_daall")]
 position = Vector2(350, 284)
 
-[node name="Spike03" parent="Obstacles" unique_id=1711144477 instance=ExtResource("2_huc75")]
+[node name="Spike03" parent="Obstacles" unique_id=1711144477 instance=ExtResource("8_daall")]
 position = Vector2(560, 284)
 
 [node name="Territories" type="Node2D" parent="." unique_id=391199040]

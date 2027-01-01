@@ -2,7 +2,7 @@ extends Control
 
 @export_group("Navigation")
 @export_file("*.tscn") var first_level: String = "res://scenes/levels/Level01.tscn"
-@export_file("*.tscn") var settings_scene: String = "res://scenes/SettingsMenu.tscn"
+@export_file("*.tscn") var settings_scene: String = "res://scenes/ui/SettingsMenu.tscn"
 
 @export_group("Colors")
 @export var accent_color: Color = Color("00e5ff")
@@ -45,7 +45,7 @@ func _on_quit_pressed() -> void:
 	
 func _on_level_select_pressed() -> void:
 	Sfx.play_click()
-	get_tree().change_scene_to_file("res://scenes/LevelSelect.tscn")
+	get_tree().change_scene_to_file("res://scenes/ui/LevelSelect.tscn")
 
 
 func _style_button(button: Button) -> void:

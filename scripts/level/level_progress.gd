@@ -7,9 +7,10 @@ const SAVE_PATH := "user://progress.cfg"
 # Add new levels here, in order
 const LEVELS: Array[String] = [
 	"res://scenes/levels/Level01.tscn",
-	"res://scenes/Level02.tscn",
-	"res://scenes/Level03.tscn",
-	"res://scenes/Level04.tscn",
+	"res://scenes/levels/Level02.tscn",
+	"res://scenes/levels/Level03.tscn",
+	"res://scenes/levels/Level04.tscn",
+	"res://scenes/levels/Level05.tscn",
 ]
 
 

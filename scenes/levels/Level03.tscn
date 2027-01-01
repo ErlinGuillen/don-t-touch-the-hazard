@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://lse84qywdqid"]
 
-[ext_resource type="PackedScene" uid="uid://dvc6u4583o2w6" path="res://scenes/player/Player.tscn" id="1_v0oef"]
-[ext_resource type="PackedScene" uid="uid://p8qk1tdfm6cv" path="res://scenes/hazards/Hazard.tscn" id="2_huc75"]
-[ext_resource type="PackedScene" uid="uid://c2b5fakeov7t0" path="res://scenes/Finish.tscn" id="3_dlhnw"]
-[ext_resource type="PackedScene" uid="uid://bcpt6ldrdvf78" path="res://scenes/ui/VictoryScreen.tscn" id="4_w661m"]
-[ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazard.gd" id="5_f6c4b"]
-[ext_resource type="PackedScene" uid="uid://h4tdcibum03n" path="res://scenes/PauseMenu.tscn" id="5_huc75"]
-[ext_resource type="Script" uid="uid://dk5cjygq14y3y" path="res://scripts/collectible_hud.gd" id="7_qm2bv"]
-[ext_resource type="Script" uid="uid://ccj5kdf1n53e4" path="res://scripts/checkpoint.gd" id="7_spjnk"]
-[ext_resource type="Texture2D" uid="uid://dw3mfh42wqgsq" path="res://assets/effects/checkpoint.png" id="8_pj82v"]
-[ext_resource type="PackedScene" uid="uid://dlnbuhsn4bc87" path="res://scenes/Gem.tscn" id="10_2kewb"]
+[ext_resource type="PackedScene" uid="uid://dvc6u4583o2w6" path="res://scenes/player/Player.tscn" id="1_h2e7y"]
+[ext_resource type="PackedScene" uid="uid://c2b5fakeov7t0" path="res://scenes/Finish.tscn" id="2_m3rbx"]
+[ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazards/hazard.gd" id="3_utryd"]
+[ext_resource type="Script" uid="uid://ccj5kdf1n53e4" path="res://scripts/level/checkpoint.gd" id="4_4i2x1"]
+[ext_resource type="Texture2D" uid="uid://dw3mfh42wqgsq" path="res://assets/effects/checkpoint.png" id="5_uct2m"]
+[ext_resource type="Script" uid="uid://dk5cjygq14y3y" path="res://scripts/ui/collectible_hud.gd" id="6_f6r1o"]
+[ext_resource type="PackedScene" uid="uid://bcpt6ldrdvf78" path="res://scenes/ui/VictoryScreen.tscn" id="7_jwoai"]
+[ext_resource type="PackedScene" uid="uid://h4tdcibum03n" path="res://scenes/ui/PauseMenu.tscn" id="8_eubmt"]
+[ext_resource type="PackedScene" uid="uid://p8qk1tdfm6cv" path="res://scenes/hazards/Hazard.tscn" id="9_cy5rv"]
+[ext_resource type="PackedScene" uid="uid://dlnbuhsn4bc87" path="res://scenes/collectable/Gem.tscn" id="10_tkm3d"]
 
 [sub_resource type="RectangleShape2D" id="R_fall"]
 size = Vector2(2000, 40)
@@ -31,10 +31,10 @@ size = Vector2(140, 92)
 
 [node name="Level03" type="Node2D" unique_id=54650471]
 
-[node name="Player" parent="." unique_id=1477275204 instance=ExtResource("1_v0oef")]
+[node name="Player" parent="." unique_id=1477275204 instance=ExtResource("1_h2e7y")]
 position = Vector2(30, 280)
 
-[node name="Finish" parent="." unique_id=1388775838 node_paths=PackedStringArray("victory_screen") instance=ExtResource("3_dlhnw")]
+[node name="Finish" parent="." unique_id=1388775838 node_paths=PackedStringArray("victory_screen") instance=ExtResource("2_m3rbx")]
 position = Vector2(620, 253.5)
 priority = -1
 victory_screen = NodePath("../HUDs/VictoryScreen")
@@ -43,7 +43,7 @@ victory_screen = NodePath("../HUDs/VictoryScreen")
 position = Vector2(320, 440)
 collision_layer = 4
 collision_mask = 2
-script = ExtResource("5_f6c4b")
+script = ExtResource("3_utryd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=896814991]
 shape = SubResource("R_fall")
@@ -52,13 +52,13 @@ shape = SubResource("R_fall")
 position = Vector2(374, 228)
 collision_layer = 2
 collision_mask = 2
-script = ExtResource("7_spjnk")
+script = ExtResource("4_4i2x1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint1" unique_id=595589632]
 shape = SubResource("RectangleShape2D_spjnk")
 
 [node name="Sprite2D" type="Sprite2D" parent="Checkpoint1" unique_id=301516004]
-texture = ExtResource("8_pj82v")
+texture = ExtResource("5_uct2m")
 hframes = 4
 vframes = 4
 
@@ -175,39 +175,40 @@ color = Color(0.22, 1, 0.55, 0.3)
 [node name="HUDs" type="Node2D" parent="." unique_id=1039848236]
 
 [node name="CollectibleHUD" type="CanvasLayer" parent="HUDs" unique_id=38485145]
-script = ExtResource("7_qm2bv")
+script = ExtResource("6_f6r1o")
 
-[node name="VictoryScreen" parent="HUDs" unique_id=32082704 instance=ExtResource("4_w661m")]
+[node name="VictoryScreen" parent="HUDs" unique_id=32082704 instance=ExtResource("7_jwoai")]
 visible = false
 main_menu_scene = "uid://d12m68ci86gdc"
-next_level_scene = "res://scenes/Level04.tscn"
+next_level_scene = "uid://bj1j32u8ppn55"
 
-[node name="PauseMenu" parent="HUDs" unique_id=542312447 instance=ExtResource("5_huc75")]
+[node name="PauseMenu" parent="HUDs" unique_id=542312447 instance=ExtResource("8_eubmt")]
 visible = false
+main_menu_scene = "uid://d12m68ci86gdc"
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=414199918]
 
-[node name="Spike01" parent="Obstacles" unique_id=776498373 instance=ExtResource("2_huc75")]
+[node name="Spike01" parent="Obstacles" unique_id=776498373 instance=ExtResource("9_cy5rv")]
 position = Vector2(507, 260)
 
 [node name="Collectibles" type="Node2D" parent="." unique_id=1544009718]
 
-[node name="Gem1" parent="Collectibles" unique_id=933130230 instance=ExtResource("10_2kewb")]
+[node name="Gem1" parent="Collectibles" unique_id=933130230 instance=ExtResource("10_tkm3d")]
 position = Vector2(109, 276)
 frames_per_second = null
 
-[node name="Gem2" parent="Collectibles" unique_id=1302749593 instance=ExtResource("10_2kewb")]
+[node name="Gem2" parent="Collectibles" unique_id=1302749593 instance=ExtResource("10_tkm3d")]
 position = Vector2(216, 252)
 frames_per_second = null
 
-[node name="Gem3" parent="Collectibles" unique_id=1685561240 instance=ExtResource("10_2kewb")]
+[node name="Gem3" parent="Collectibles" unique_id=1685561240 instance=ExtResource("10_tkm3d")]
 position = Vector2(329, 228)
 frames_per_second = null
 
-[node name="Gem4" parent="Collectibles" unique_id=1043803727 instance=ExtResource("10_2kewb")]
+[node name="Gem4" parent="Collectibles" unique_id=1043803727 instance=ExtResource("10_tkm3d")]
 position = Vector2(419, 228)
 frames_per_second = null
 
-[node name="Gem5" parent="Collectibles" unique_id=943909090 instance=ExtResource("10_2kewb")]
+[node name="Gem5" parent="Collectibles" unique_id=943909090 instance=ExtResource("10_tkm3d")]
 position = Vector2(546, 252)
 frames_per_second = null

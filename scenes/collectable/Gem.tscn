@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dlnbuhsn4bc87"]
 
-[ext_resource type="Script" uid="uid://dhxdp56e5l37h" path="res://scripts/collectible.gd" id="1_o8oug"]
+[ext_resource type="Script" uid="uid://dhxdp56e5l37h" path="res://scripts/level/collectible.gd" id="1_o8oug"]
 [ext_resource type="Texture2D" uid="uid://dlgaaff3d7so2" path="res://assets/effects/gold_gem.png" id="1_wfabg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o8oug"]

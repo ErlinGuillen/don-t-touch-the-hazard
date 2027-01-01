@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dvc6u4583o2w6"]
 
-[ext_resource type="Script" uid="uid://cp72qykyumoob" path="res://scripts/player.gd" id="1_gfjak"]
+[ext_resource type="Script" uid="uid://cp72qykyumoob" path="res://scripts/player/player.gd" id="1_gfjak"]
 [ext_resource type="Texture2D" uid="uid://dalxyobk6l5kf" path="res://assets/player/player_orb.png" id="1_wr5hl"]
-[ext_resource type="Script" uid="uid://4odkxosdtj4" path="res://scripts/player_glow.gd" id="3_4kuee"]
-[ext_resource type="Script" uid="uid://nmlg7qvr6r4l" path="res://scripts/landing_puff.gd" id="4_524rm"]
+[ext_resource type="Script" uid="uid://4odkxosdtj4" path="res://scripts/player/player_glow.gd" id="3_4kuee"]
+[ext_resource type="Script" uid="uid://nmlg7qvr6r4l" path="res://scripts/player/landing_puff.gd" id="4_524rm"]
 [ext_resource type="Texture2D" uid="uid://cxxu83sfvu5el" path="res://assets/effects/player_orb_died_if_reach_top_hazard.png" id="4_pn6s4"]
 [ext_resource type="AudioStream" uid="uid://bfcxqbffdos1j" path="res://assets/audio/jump.wav" id="5_c3xxp"]
 [ext_resource type="Texture2D" uid="uid://do6jd6a0kry4j" path="res://assets/effects/player_orb_died_if_reach_bottom_hazard.png" id="6_7oing"]

@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://p8qk1tdfm6cv" path="res://scenes/hazards/Hazard.tscn" id="2_gsbbr"]
 [ext_resource type="PackedScene" uid="uid://c2b5fakeov7t0" path="res://scenes/Finish.tscn" id="3_rd8yo"]
 [ext_resource type="PackedScene" uid="uid://bcpt6ldrdvf78" path="res://scenes/ui/VictoryScreen.tscn" id="4_h7kxv"]
-[ext_resource type="PackedScene" uid="uid://h4tdcibum03n" path="res://scenes/PauseMenu.tscn" id="5_h7kxv"]
-[ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazard.gd" id="6_a5anj"]
-[ext_resource type="Script" uid="uid://dk5cjygq14y3y" path="res://scripts/collectible_hud.gd" id="8_n4om3"]
-[ext_resource type="PackedScene" uid="uid://dlnbuhsn4bc87" path="res://scenes/Gem.tscn" id="10_dxxhj"]
+[ext_resource type="PackedScene" uid="uid://h4tdcibum03n" path="res://scenes/ui/PauseMenu.tscn" id="5_h7kxv"]
+[ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazards/hazard.gd" id="6_a5anj"]
+[ext_resource type="Script" uid="uid://dk5cjygq14y3y" path="res://scripts/ui/collectible_hud.gd" id="8_n4om3"]
+[ext_resource type="PackedScene" uid="uid://dlnbuhsn4bc87" path="res://scenes/collectable/Gem.tscn" id="10_dxxhj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uq7hp"]
 size = Vector2(2000, 40)
@@ -52,10 +52,12 @@ position = Vector2(547, 276)
 
 [node name="VictoryScreen" parent="HUDs" unique_id=998567627 instance=ExtResource("4_h7kxv")]
 visible = false
+main_menu_scene = "uid://d12m68ci86gdc"
 next_level_scene = "uid://b0fc8ecas8b7b"
 
 [node name="PauseMenu" parent="HUDs" unique_id=1868512586 instance=ExtResource("5_h7kxv")]
 visible = false
+main_menu_scene = "uid://d12m68ci86gdc"
 
 [node name="CollectibleHUD" type="CanvasLayer" parent="HUDs" unique_id=827065665]
 script = ExtResource("8_n4om3")

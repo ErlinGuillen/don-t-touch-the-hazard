@@ -1,4 +1,4 @@
-extends "res://scripts/hazard.gd"
+extends "res://scripts/hazards/hazard.gd"
 # Reuses hazard.gd, so touching this plays the same sound and restarts the level.
 
 @export_range(10.0, 200.0, 5.0) var speed: float = 40.0

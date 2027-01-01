@@ -1,7 +1,7 @@
 extends Control
 
 @export_group("Navigation")
-@export_file("*.tscn") var main_menu_scene: String = "res://scenes/MainMenu.tscn"
+@export_file("*.tscn") var main_menu_scene: String = "res://scenes/ui/MainMenu.tscn"
 
 @export_group("Colors")
 @export var accent_color: Color = Color("00e5ff")

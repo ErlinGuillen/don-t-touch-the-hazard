@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cf5lp4axfw1nq"]
 
-[ext_resource type="Script" uid="uid://b1r22o73olun7" path="res://scripts/moving_hazard.gd" id="1"]
+[ext_resource type="Script" uid="uid://b1r22o73olun7" path="res://scripts/hazards/moving_hazard.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://bf0a0lpgtyxry" path="res://assets/hazards/moving_hazard.png" id="2_jacu2"]
 
 [sub_resource type="CircleShape2D" id="c"]

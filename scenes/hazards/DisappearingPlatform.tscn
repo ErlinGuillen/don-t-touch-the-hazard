@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/disappearing_platform.gd" id="1"]
+[ext_resource type="Script" uid="uid://cxb5d6ixj6c38" path="res://scripts/hazards/disappearing_platform.gd" id="1"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(60, 12)

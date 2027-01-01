@@ -1,6 +1,6 @@
 extends Control
 
-@export_file("*.tscn") var main_menu_scene: String = "res://scenes/MainMenu.tscn"
+@export_file("*.tscn") var main_menu_scene: String = "res://scenes/ui/MainMenu.tscn"
 
 @onready var grid: GridContainer = $CenterContainer/VBoxContainer/LevelGrid
 @onready var back_button: Button = $CenterContainer/VBoxContainer/BackButton

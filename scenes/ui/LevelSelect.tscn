@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b53n4eykl7ryw"]
 
-[ext_resource type="Script" uid="uid://duk7fq1j4y4w0" path="res://scripts/level_select.gd" id="1_sf6f5"]
+[ext_resource type="Script" uid="uid://duk7fq1j4y4w0" path="res://scripts/ui/level_select.gd" id="1_sf6f5"]
 
 [node name="LevelSelect" type="Control" unique_id=765812529]
 layout_mode = 3

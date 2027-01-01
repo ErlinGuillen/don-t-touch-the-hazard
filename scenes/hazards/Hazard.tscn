@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://p8qk1tdfm6cv"]
 
 [ext_resource type="Texture2D" uid="uid://cd50r7r0fn3um" path="res://assets/hazards/neon_spike.png" id="1_ajsrp"]
-[ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazard.gd" id="1_orbli"]
+[ext_resource type="Script" uid="uid://b02b1oikmtkuq" path="res://scripts/hazards/hazard.gd" id="1_orbli"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y3cu0"]
 size = Vector2(1.78, 14.9)
